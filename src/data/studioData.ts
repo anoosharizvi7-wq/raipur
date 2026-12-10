@@ -9,7 +9,7 @@ import {
 } from '../types/studio';
 
 export const HERO_BACKDROP_IMAGE =
-  '/src/assets/images/light_hero_studio_rig_1796843732648.jpg';
+  '/src/assets/images/hero_lead_gen_funnel_1796922795097.jpg';
 
 export const STUDIO_CONTACT = {
   phoneDisplay: '+91 70007 44475',
@@ -44,9 +44,9 @@ export const HERO_CAMPAIGNS: HeroCampaignMetric[] = [
     id: 'hero-honda',
     caseStudyId: 'viswanath-honda',
     client: 'Viswanath Honda',
-    campaignName: 'Automotive Launch Reel & Test-Ride Funnel',
-    image: '/src/assets/images/light_auto_commercial_1796843733652.jpg',
-    frameSpec: '4K 24FPS · SHOWROOM SHOOT · RAIPUR',
+    campaignName: 'Meta Ads Lead Funnel & Test-Ride Campaigns',
+    image: '/src/assets/images/hero_lead_gen_funnel_1796922795097.jpg',
+    frameSpec: 'META ADS · LEAD GENERATION · RAIPUR',
     primaryStat: '4.8x',
     primaryLabel: 'Campaign ROAS',
     secondaryStat: '310+',
@@ -60,9 +60,9 @@ export const HERO_CAMPAIGNS: HeroCampaignMetric[] = [
     id: 'hero-youth-icon',
     caseStudyId: 'youth-icon-academy',
     client: 'Youth Icon Academy',
-    campaignName: 'Founder Authority & Admission Campaign',
-    image: '/src/assets/images/bts_founder_interview_1796842034749.jpg',
-    frameSpec: '4K 24FPS · INTERVIEW RIG · RAIPUR',
+    campaignName: 'Meta Admission Funnel & Lead Qualification',
+    image: '/src/assets/images/hero_meta_ads_desk_1796922801455.jpg',
+    frameSpec: 'PAID SOCIAL · ADMISSION LEADS · RAIPUR',
     primaryStat: '420+',
     primaryLabel: 'Counseling Inquiries',
     secondaryStat: '₹42',
@@ -76,9 +76,9 @@ export const HERO_CAMPAIGNS: HeroCampaignMetric[] = [
     id: 'hero-glorya',
     caseStudyId: 'glorya-candle',
     client: 'Glorya Candle',
-    campaignName: 'Artisanal Macro Studio & Festive Reels',
-    image: '/src/assets/images/natural_candle_product_1796842033886.jpg',
-    frameSpec: 'MACRO 60FPS · STUDIO TABLETOP',
+    campaignName: 'Festive Meta Performance & ROAS Scaling',
+    image: '/src/assets/images/hero_ad_creative_review_1796922800975.jpg',
+    frameSpec: 'META ROAS · CREATIVE TESTING · RAIPUR',
     primaryStat: '5.2x',
     primaryLabel: 'Festive Season ROAS',
     secondaryStat: '2.9x',
@@ -358,7 +358,8 @@ export const SERVICES_LIST: ServiceItem[] = [
     billing: 'monthly',
     timeline: '1–2 Shoot Days / Month · 72hr Edit Turnaround',
     idealFor: 'Showrooms, Cafes, Retail Brands, Clinics & Local Leaders',
-    previewImage: '/src/assets/images/bts_mobile_tabletop_1796842034798.jpg',
+    previewImage:
+      '/assets/aistudio/Gemini_Generated_Image_gxd3ytgxd3ytgxd3_d15253a7.jpeg',
     previewCaption: '9:16 4K Cinema · Scripted Hooks · Sound Design',
     deliverables: [
       '6 to 12 scripted short-form reels per month',
@@ -474,7 +475,8 @@ export const SERVICES_LIST: ServiceItem[] = [
     billing: 'monthly',
     timeline: '48hr Campaign Launch · Weekly Optimization',
     idealFor: 'Dealerships, Coaching Institutes, Real Estate, Retail & D2C',
-    previewImage: '/src/assets/images/light_auto_commercial_1796843733652.jpg',
+    previewImage:
+      '/assets/aistudio/NAGA_EMPIRE__Situs_Games_Digital_Lengkap_Dengan_Apliaksi_Dan_Panduan_Instalasi_3f75ce42.jpg',
     previewCaption: 'Geo-Fenced Targeting · Instant Forms · WhatsApp Funnels',
     deliverables: [
       'Full Meta Business Manager & Pixel / CAPI setup',
