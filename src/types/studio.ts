@@ -11,6 +11,14 @@ export type AdIndustryKey =
   | 'realestate'
   | 'd2c';
 
+export type AppRoute =
+  | { page: 'home'; section?: string }
+  | { page: 'service'; serviceId: string }
+  | { page: 'website-management' }
+  | { page: 'case-study'; caseStudyId: string }
+  | { page: 'brief' }
+  | { page: 'book-call' };
+
 export interface BriefItem {
   id: string;
   name: string;
@@ -43,6 +51,17 @@ export interface CaseStudy {
   recommendedBriefItem: BriefItem;
 }
 
+export interface FeatureDetail {
+  title: string;
+  description: string;
+}
+
+export interface ServiceProcessStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
@@ -54,10 +73,40 @@ export interface ServiceItem {
   timeline: string;
   idealFor: string;
   previewImage?: string;
+  secondaryImage?: string;
   previewCaption: string;
+  overview: string[];
+  whyItMatters: string;
+  detailedFeatures: FeatureDetail[];
+  benefits: FeatureDetail[];
+  processSteps: ServiceProcessStep[];
   deliverables: string[];
   productionNotes: string;
   briefItem: BriefItem;
+}
+
+export interface WebsitePillar {
+  id: string;
+  number: string;
+  serviceId: string;
+  title: string;
+  tagline: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  highlights: string[];
+}
+
+export interface WebsiteManagementContent {
+  eyebrow: string;
+  introParagraphs: string[];
+  importanceTitle: string;
+  importanceBody: string[];
+  importanceStats: { value: string; label: string; detail: string }[];
+  pillars: WebsitePillar[];
+  coreFeatures: FeatureDetail[];
+  businessBenefits: FeatureDetail[];
+  workflowSteps: { step: string; duration: string; title: string; description: string }[];
 }
 
 export interface PricingPlan {

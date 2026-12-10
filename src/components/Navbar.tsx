@@ -1,27 +1,54 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { STUDIO_CONTACT } from '../data/studioData';
+import { AppRoute } from '../types/studio';
 
 interface NavbarProps {
+  currentRoute: AppRoute;
   briefCount: number;
+  onNavigateHome: (section?: string) => void;
+  onOpenWebsiteManagement: () => void;
   onOpenBrief: () => void;
   onOpenScheduler: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'About', href: '#founder' },
-  { label: 'FAQ', href: '#faq' },
-];
-
 export function Navbar({
+  currentRoute,
   briefCount,
+  onNavigateHome,
+  onOpenWebsiteManagement,
   onOpenBrief,
   onOpenScheduler,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navItems = [
+    {
+      label: 'Services',
+      active: currentRoute.page === 'service',
+      action: () => onNavigateHome('services'),
+    },
+    {
+      label: 'Websites',
+      active: currentRoute.page === 'website-management',
+      action: () => onOpenWebsiteManagement(),
+    },
+    {
+      label: 'Work',
+      active: currentRoute.page === 'case-study',
+      action: () => onNavigateHome('work'),
+    },
+    {
+      label: 'Pricing',
+      active: false,
+      action: () => onNavigateHome('pricing'),
+    },
+    {
+      label: 'About',
+      active: false,
+      action: () => onNavigateHome('founder'),
+    },
+  ];
 
   return (
     <>
@@ -48,9 +75,13 @@ export function Navbar({
       <header className="sticky top-0 z-40 bg-[#F6F5F0]/90 backdrop-blur-md border-b border-[#111111]/12">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Geometric Brand Wordmark */}
-          <a
-            href="#top"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E85A17]"
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigateHome();
+            }}
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E85A17]"
           >
             <span className="font-display text-base sm:text-[17px] font-bold tracking-[0.04em] text-[#181715]">
               RAIPUR PROMO
@@ -62,21 +93,26 @@ export function Navbar({
               />
               REC
             </span>
-          </a>
+          </button>
 
-          {/* Zone 2: Clean Single-Line Anchor Navigation */}
+          {/* Zone 2: Clean Single-Line Navigation */}
           <nav
             aria-label="Primary"
             className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-[#55544F]"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="whitespace-nowrap shrink-0 py-1 hover:text-[#111111] transition-colors"
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={item.action}
+                className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
+                  item.active
+                    ? 'text-[#E85A17] font-semibold'
+                    : 'hover:text-[#111111]'
+                }`}
               >
-                {link.label}
-              </a>
+                {item.label}
+              </button>
             ))}
           </nav>
 
@@ -84,17 +120,31 @@ export function Navbar({
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={onOpenBrief}
-              className="h-9 px-3.5 border border-[#181715]/20 bg-[#FAF9F6] hover:border-[#E85A17] hover:text-[#E85A17] text-[#181715] font-mono-tech text-xs font-medium tracking-wide rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85A17]"
-              aria-label={`Open project brief drawer with ${briefCount} items`}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenBrief();
+              }}
+              className={`h-9 px-3.5 border font-mono-tech text-xs font-medium tracking-wide rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85A17] ${
+                currentRoute.page === 'brief'
+                  ? 'border-[#E85A17] bg-[#181715] text-[#FAF9F6]'
+                  : 'border-[#181715]/20 bg-[#FAF9F6] hover:border-[#E85A17] hover:text-[#E85A17] text-[#181715]'
+              }`}
+              aria-label={`Open project brief page with ${briefCount} items`}
             >
               Brief [{briefCount}]
             </button>
 
             <button
               type="button"
-              onClick={onOpenScheduler}
-              className="hidden sm:inline-flex items-center justify-center h-9 px-4 bg-[#E85A17] hover:bg-[#181715] text-[#FAF9F6] text-xs font-semibold tracking-wide rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85A17]"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenScheduler();
+              }}
+              className={`hidden sm:inline-flex items-center justify-center h-9 px-4 text-xs font-semibold tracking-wide rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85A17] ${
+                currentRoute.page === 'book-call'
+                  ? 'bg-[#181715] text-[#FAF9F6]'
+                  : 'bg-[#E85A17] hover:bg-[#181715] text-[#FAF9F6]'
+              }`}
             >
               Book a Call
             </button>
@@ -103,27 +153,40 @@ export function Navbar({
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-[#111111]/20 bg-[#FAF9F6] text-[#111111] hover:border-[#111111] rounded-md transition-colors cursor-pointer"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={
+                mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Inline Expanding Mobile Navigation (Non-overlay) */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-[#111111]/12 bg-[#F6F5F0]">
             <div className="px-5 py-4 flex flex-col divide-y divide-[#111111]/10">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-3 text-sm font-medium text-[#181715] hover:text-[#E85A17] transition-colors"
+              {navItems.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    item.action();
+                  }}
+                  className={`py-3 text-left text-sm font-medium transition-colors cursor-pointer ${
+                    item.active
+                      ? 'text-[#E85A17]'
+                      : 'text-[#181715] hover:text-[#E85A17]'
+                  }`}
                 >
-                  {link.label}
-                </a>
+                  {item.label}
+                </button>
               ))}
               <div className="pt-4">
                 <button

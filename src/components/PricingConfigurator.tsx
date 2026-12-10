@@ -85,7 +85,12 @@ export function PricingConfigurator({
     const item: BriefItem = {
       id: plan.id,
       name: plan.name,
-      category: plan.group === 'content' ? 'Content Retainers' : 'Websites',
+      category:
+        plan.group === 'content'
+          ? 'Content Retainers'
+          : plan.id === 'web-care-retainer'
+          ? 'Website Management'
+          : 'Websites',
       price: plan.price,
       billing: plan.billing,
       summary: plan.features.slice(0, 3).join(', '),
@@ -433,7 +438,7 @@ export function PricingConfigurator({
                     {isMetaSameConfig ? (
                       <>
                         <Check className="w-4 h-4" />
-                        <span>Added to Brief — Open Drawer</span>
+                        <span>Added to Brief — Open Brief Page</span>
                       </>
                     ) : existingMetaItem ? (
                       <>
@@ -457,50 +462,58 @@ export function PricingConfigurator({
           </div>
         )}
 
-        {/* 3. Websites (One-Time Setup) */}
+        {/* 3. Websites & Management Plans */}
         {showWebsites && (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4 font-mono-tech text-[11px] text-[#55544F]">
               <span className="uppercase tracking-wider text-[#111111] font-semibold">
-                03. Conversion Websites (One-Time Investment)
+                03. Conversion Websites &amp; Ongoing Management
               </span>
               <span className="hidden sm:inline">
-                Mobile-first · WhatsApp wired · Raipur local SEO
+                Mobile-first · WhatsApp wired · Security &amp; Speed Care
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {websitePlans.map((plan) => {
                 const isAdded = briefIdSet.has(plan.id);
                 return (
                   <div
                     key={plan.id}
-                    className="rounded-xl p-6 sm:p-8 flex flex-col justify-between border border-[#111111]/12 bg-[#FAF9F6]"
+                    className={`rounded-xl p-6 sm:p-7 flex flex-col justify-between border ${
+                      plan.popular
+                        ? 'bg-[#EBE9E1]/80 border-[#111111]/35'
+                        : 'bg-[#FAF9F6] border-[#111111]/12'
+                    }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-5 font-mono-tech text-[11px]">
                         <span className="text-[#55544F]">{plan.code}</span>
-                        <span className="text-[#55544F]">{plan.turnaround}</span>
+                        <span className="text-[#E85A17] font-semibold">
+                          {plan.turnaround}
+                        </span>
                       </div>
 
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#111111]">
+                      <h3 className="font-display text-xl font-semibold text-[#111111]">
                         {plan.name}
                       </h3>
                       <p className="text-sm text-[#55544F] mt-1.5 leading-relaxed">
                         {plan.tagline}
                       </p>
 
-                      <div className="my-6 py-5 border-y border-[#111111]/12 flex items-baseline justify-between gap-4">
+                      <div className="my-6 py-5 border-y border-[#111111]/12 flex items-baseline justify-between gap-3">
                         <div>
-                          <span className="font-mono-tech text-2xl sm:text-3xl font-semibold text-[#111111]">
+                          <span className="font-mono-tech text-2xl sm:text-[1.75rem] font-semibold text-[#111111]">
                             {formatINR(plan.price)}
                           </span>
                           <span className="font-mono-tech text-xs text-[#55544F] ml-1.5">
-                            one-time
+                            {plan.billing === 'monthly' ? '/mo' : 'one-time'}
                           </span>
                         </div>
                         <span className="font-mono-tech text-[11px] text-[#55544F]">
-                          No recurring fee
+                          {plan.billing === 'monthly'
+                            ? 'Month-to-month'
+                            : 'No recurring fee'}
                         </span>
                       </div>
 

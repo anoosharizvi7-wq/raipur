@@ -3,12 +3,16 @@ import { STUDIO_CONTACT } from '../data/studioData';
 
 interface FooterProps {
   briefCount: number;
+  onNavigateHome: (section?: string) => void;
+  onOpenWebsiteManagement: () => void;
   onOpenBrief: () => void;
   onOpenScheduler: () => void;
 }
 
 export function Footer({
   briefCount,
+  onNavigateHome,
+  onOpenWebsiteManagement,
   onOpenBrief,
   onOpenScheduler,
 }: FooterProps) {
@@ -17,17 +21,22 @@ export function Footer({
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-[#111111]/12">
         {/* Studio Brand Column */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => onNavigateHome()}
+            className="flex items-center gap-2.5 cursor-pointer"
+          >
             <span className="font-display text-base font-bold tracking-[0.04em] text-[#181715]">
               RAIPUR PROMO
             </span>
             <span className="font-mono-tech text-[10px] text-[#E85A17] font-medium">
               ● REC
             </span>
-          </div>
+          </button>
           <p className="text-sm text-[#55544F] max-w-sm leading-relaxed">
-            Grow Local. Go Global. Creative content production, brand films, and
-            Meta performance marketing studio in New Rajendra Nagar, Raipur.
+            Grow Local. Go Global. Creative content production, Meta performance
+            marketing, UI/UX design, and full-service website management studio
+            in New Rajendra Nagar, Raipur.
           </p>
           <p className="font-mono-tech text-xs text-[#55544F]/90">
             {STUDIO_CONTACT.address}
@@ -41,44 +50,58 @@ export function Footer({
           </p>
           <ul className="space-y-2.5 text-sm text-[#55544F]">
             <li>
-              <a
-                href="#services"
-                className="hover:text-[#111111] transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigateHome('services')}
+                className="hover:text-[#111111] transition-colors cursor-pointer"
               >
-                Services & Capabilities
-              </a>
+                Services &amp; Capabilities
+              </button>
             </li>
             <li>
-              <a
-                href="#work"
-                className="hover:text-[#111111] transition-colors"
+              <button
+                type="button"
+                onClick={onOpenWebsiteManagement}
+                className="hover:text-[#E85A17] transition-colors cursor-pointer"
+              >
+                Website Management &amp; UI/UX
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigateHome('work')}
+                className="hover:text-[#111111] transition-colors cursor-pointer"
               >
                 Case Studies
-              </a>
+              </button>
             </li>
             <li>
-              <a
-                href="#pricing"
-                className="hover:text-[#111111] transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigateHome('pricing')}
+                className="hover:text-[#111111] transition-colors cursor-pointer"
               >
-                Growth Plans & ROI
-              </a>
+                Growth Plans &amp; ROI
+              </button>
             </li>
             <li>
-              <a
-                href="#founder"
-                className="hover:text-[#111111] transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigateHome('founder')}
+                className="hover:text-[#111111] transition-colors cursor-pointer"
               >
-                About & Founder
-              </a>
+                About &amp; Founder
+              </button>
             </li>
             <li>
-              <a
-                href="#faq"
-                className="hover:text-[#111111] transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigateHome('faq')}
+                className="hover:text-[#111111] transition-colors cursor-pointer"
               >
                 FAQ
-              </a>
+              </button>
             </li>
           </ul>
         </div>
